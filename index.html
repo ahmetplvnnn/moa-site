@@ -2351,6 +2351,9 @@ html.cs-on .cs {
 /* public build: no rating badges, no placeholder contact bar */
 .tp,.ft3__tp{display:none !important}
 .cbar{display:none !important}
+
+/* pre-order disabled */
+a[href="#book"],.header__cta,.menu__cta,.hero__btn,.bk{display:none !important}
 </style>
 </head>
 <body>
@@ -3508,5 +3511,6 @@ LOOKS_scrub(document.querySelector('.tm__list'));
   draw(); aim();
 })();
 </script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href="#book"]');if(a){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
 </body>
 </html>
