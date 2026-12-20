@@ -2354,8 +2354,8 @@ html.cs-on .cs {
 
 /* pre-order disabled */
 .bk{display:none !important}
-a[href="#book"]{pointer-events:none !important;cursor:default !important}
-a[href="#book"]:hover{transform:none !important;box-shadow:none !important}
+a[aria-disabled="true" tabindex="-1"]{pointer-events:none !important;cursor:default !important}
+a[aria-disabled="true" tabindex="-1"]:hover{transform:none !important;box-shadow:none !important}
 </style>
 </head>
 <body>
@@ -2367,7 +2367,7 @@ a[href="#book"]:hover{transform:none !important;box-shadow:none !important}
       <div class="header__inner">
         <a href="#" class="logo" aria-label="MOA Home"><img src="data:image/png;base64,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" alt="MOA"></a>
         <div class="header__right">
-          <a href="#book" class="header__cta">Pre Order</a>
+          <a aria-disabled="true" tabindex="-1" class="header__cta">Pre Order</a>
           <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
             <span></span><span></span><span></span>
           </button>
@@ -2407,7 +2407,7 @@ a[href="#book"]:hover{transform:none !important;box-shadow:none !important}
 
 
 
-        <a href="#book" class="hero__btn">
+        <a aria-disabled="true" tabindex="-1" class="hero__btn">
           Pre Order
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -2705,7 +2705,7 @@ a[href="#book"]:hover{transform:none !important;box-shadow:none !important}
       <li><a href="#team">Our Team</a></li>
       <li><a href="#locations">Locations</a></li>
       <li><a href="#">Contact</a></li>
-      <li><a href="#book" class="menu__cta">Pre Order</a></li>
+      <li><a aria-disabled="true" tabindex="-1" class="menu__cta">Pre Order</a></li>
     </ul>
   </nav>
 
@@ -3255,7 +3255,7 @@ const DISCOUNT_CODES = { 'MOA10': 0.10, 'WELCOME5': 0.05 };             // Strip
   }));
 
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href="#book"]');
+    const a = e.target.closest('a[aria-disabled="true" tabindex="-1"]');
     if (a) {
       e.preventDefault();
       if (a.dataset.bookLoc) {
@@ -3513,6 +3513,6 @@ LOOKS_scrub(document.querySelector('.tm__list'));
   draw(); aim();
 })();
 </script>
-<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href="#book"]');if(a){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest('a[aria-disabled="true" tabindex="-1"]');if(a){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
 </body>
 </html>
