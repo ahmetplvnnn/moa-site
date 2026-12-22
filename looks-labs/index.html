@@ -2576,6 +2576,10 @@ body{background:none}
 .sc__ud div{background:rgba(255,255,255,.12);border-radius:16px;padding:18px 16px;font-size:16px}
 .sc__ud svg{display:block;width:44px;height:44px;margin-bottom:12px}
 .sci__note{font-size:13px;line-height:1.5;color:#676f84;text-align:center;margin-top:16px}
+/* Frame only at the top: no blue bar at the bottom. The thin white strip keeps Safari's own bar white. */
+html{background-color:#fff}body{background-color:var(--outer)}
+.sheet{margin-bottom:0 !important;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+.frame-b{height:4px;background:#fff}.frame-b i{display:none}
 /* Contact bar, bottom right */
 .cbar{left:auto !important;right:18px !important;opacity:1 !important;visibility:visible !important;transform:none !important}
 .cbar .cbar__tel{background:#000 !important;color:#fff}
