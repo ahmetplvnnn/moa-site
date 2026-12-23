@@ -2450,6 +2450,7 @@ body{background:none}
 .hero-tp{order:3;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}
 .hero-tp__stars{display:flex;gap:3px}
 .hero-tp__stars i{width:24px;height:24px;background:var(--tp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 3.6l2.47 5.6 6.1.55-4.62 4.03 1.38 5.97L12 16.6l-5.33 3.15 1.38-5.97L3.43 9.75l6.1-.55z'/%3E%3C/svg%3E") 50% 50%/82% no-repeat}
+.hero-tp__join{padding-left:12px;border-left:1.5px solid #b9c1d2;font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:22px;white-space:nowrap}
 .hero-tp__name{font-size:16px;font-weight:500;letter-spacing:-.01em}
 .hero-tp__tag{font-size:12px;line-height:1;color:#5f6670;border:1px solid #cfd4dc;border-radius:999px;padding:4px 8px}
 
@@ -2630,17 +2631,24 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-/* Timeline: the line fills while you scroll */
-.tl{padding:68px 0 12px;scroll-margin-top:64px}
-.tl ol{--f:0;position:relative;list-style:none;max-width:560px;margin:34px auto 0;padding:0}
-.tl ol::before,.tl ol::after{content:"";position:absolute;left:9px;top:12px;bottom:var(--b,140px);width:2px;background:#dfe4ef}.tl ol::after{background:#293461;transform:scaleY(var(--f));transform-origin:0 0}
-.tl li{position:relative;padding:0 0 34px 44px}
-.tl__d{position:absolute;z-index:1;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #c5cde0;transition:background .35s,box-shadow .35s}.tl .on .tl__d{background:#293461;box-shadow:inset 0 0 0 2px #293461,0 0 0 5px #e6ebf6}
-.tl__w{font-size:15px;color:#36406a;line-height:1.5}.tl h3{margin:3px 0 0;font-size:24px;font-weight:400;letter-spacing:-.03em;line-height:1.15;color:#111}.tl h3+p{margin-top:7px;font-size:17px;line-height:1.45;color:#4b5160;text-wrap:pretty}
-.tl li:last-child{padding-bottom:0}.tl li:last-child>div{padding:18px 20px 20px;margin-top:-10px;border-radius:24px;color:#fff;background:radial-gradient(circle at 0 0,rgba(226,234,255,.7),rgba(160,178,238,.36) 90px,transparent 300px),linear-gradient(155deg,#414e88,#293461 60%,#222b54)}.tl li:last-child :is(h3,.tl__w,p){color:#fff}.tl li:last-child .tl__d{top:12px}
-.tl__n{max-width:560px;margin:18px auto 0;padding-left:44px;font-size:14px;line-height:1.45;color:#5a6273}
-@media (min-width:900px){.tl{padding:110px 0 20px}.tl ol{max-width:none;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:26px}.tl li{padding:46px 0 0}.tl ol::before,.tl ol::after{left:10px;right:21%;top:9px;bottom:auto;width:auto;height:2px}.tl ol::after{transform:scaleX(var(--f))}.tl li:last-child>div{margin:-6px 0 0}.tl li:last-child .tl__d{top:0}.tl__d{top:0}.tl h3{font-size:23px}.tl h3+p{font-size:16.500px}.tl__n{max-width:none;padding:0;margin-top:34px}}
-@media (prefers-reduced-motion:reduce){.tl__d{transition:none}}
+/* Timeline: drag from day 1 to week 12, the face changes with it */
+.tl{padding:44px 0 0;scroll-margin-top:40px}
+.tl__card{position:relative;isolation:isolate;overflow:hidden;border-radius:30px;padding:28px 22px 22px;color:#fff;background:linear-gradient(155deg,#414e88,#293461 60%,#222b54)}
+.tl__card::before,.tl__card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.tl__card::before{background:radial-gradient(circle at 0 0,rgba(226,234,255,.85),rgba(160,178,238,.5) min(130px,28vw),rgba(118,138,212,.26) min(300px,62vw),transparent min(720px,125vw))}
+.tl__card::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.26) 13deg,transparent 21deg 25deg,rgba(214,224,255,.34) 36deg,transparent 47deg 51deg,rgba(214,224,255,.2) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(900px,190vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(900px,190vw));filter:blur(9px)}
+.tl .sci__title{color:#fff}
+.tl__p{--x:22%;position:relative;width:340px;height:316px;margin:4px 0 0 calc(50% - 170px)}.tl__p img{position:absolute;left:0;top:-38px;width:340px;max-width:none;-webkit-mask:linear-gradient(#000 62%,transparent 83%);mask:linear-gradient(#000 62%,transparent 83%)}.tl__p .b{clip-path:inset(0 0 0 var(--x))}.tl__p .a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.tl__p>i{opacity:var(--o,0);position:absolute;z-index:1;left:var(--x);top:14px;bottom:16px;width:1.5px;margin-left:-.75px;background:linear-gradient(transparent,#fff 12% 80%,transparent)}
+.tl__p>span{position:absolute;right:2px;top:20px;font-size:13px;color:#e3e8f8;border:1px solid rgba(255,255,255,.45);border-radius:13px;padding:3px 10px}
+.tl input{--v:0%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#fff var(--v),rgba(255,255,255,.28) var(--v)) 50%/100% 4px no-repeat;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
+.tl input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(15,21,50,.42)}.tl input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(15,21,50,.42)}.tl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.tl__e{display:flex;justify-content:space-between;font-size:14px;color:#dbe2f5}
+.tl__s{display:grid;margin-top:20px}.tl__s>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.tl__s>.on{opacity:1;visibility:visible;transition:opacity .35s .08s}
+.tl h3{margin:0;font-size:25px;font-weight:400;letter-spacing:-.035em;line-height:1.15}.tl h3 b{font-weight:400}.tl h3+p{margin-top:8px;font-size:17px;line-height:1.42;color:#e3e8f8;text-wrap:pretty}
+.tl__n{margin-top:16px;font-size:13px;line-height:1.4;color:#cdd6ef}
+@media (min-width:900px){.tl{padding-top:80px}.tl__card{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;column-gap:40px;align-content:center;min-height:560px;padding:40px 56px 0 40px}.tl .sci__title{grid-column:2;text-align:left;align-self:end}.tl__p{grid-column:1;grid-row:1/3;align-self:end;width:480px;height:500px;margin:0 0 0 calc(50% - 240px)}.tl__p img{width:480px;top:-30px}.tl__c{grid-column:2;padding:26px 0 48px}.tl h3{font-size:30px}.tl h3+p{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.tl__s>div,.tl__s>.on{transition:none}}
 /* FAQ: quiet rows on white */
 .qa{padding:68px 0 52px;scroll-margin-top:64px}
 .qa ul{list-style:none;max-width:680px;margin:28px auto 0;padding:0;display:grid;gap:8px}
@@ -2835,10 +2843,10 @@ footer.ft{padding-bottom:86px !important}
           Get My Analysis
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <!-- RATING: layout placeholder. Swap in the real Trustpilot score and link, then remove the "Sample" tag. -->
+        <!-- RATING: layout placeholder. Remove the "Sample" tag once the stars and the number of people are real. -->
         <div class="hero-tp" role="img" aria-label="Sample star rating, placeholder">
           <span class="hero-tp__stars"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="hero-tp__name">Trustpilot</span>
+          <span class="hero-tp__join">Join 20+ people</span>
           <span class="hero-tp__tag">Sample</span>
         </div>
         
@@ -3113,15 +3121,21 @@ footer.ft{padding-bottom:86px !important}
 
       <!-- TIMELINE: what to expect in the first 12 weeks -->
       <section class="tl" id="timeline" aria-labelledby="tlT">
-        <h2 class="sci__title" id="tlT">Your first 12 weeks</h2>
-        <ol id="tlL">
-          <li><span class="tl__d" aria-hidden="true"></span><div><p class="tl__w">Day 1</p><h3>Your first call</h3><p>15 minutes. We talk about where you are and where you want to go.</p></div></li>
-          <li><span class="tl__d" aria-hidden="true"></span><div><p class="tl__w">Week 1</p><h3>Your goal and your plan</h3><p>We analyze your face, define your dream look and set up your plan in the software.</p></div></li>
-          <li><span class="tl__d" aria-hidden="true"></span><div><p class="tl__w">Week 2</p><h3>The first change you can see</h3><p>Hair and style come first, because they show right away. Your skin routine and training start.</p></div></li>
-          <li><span class="tl__d" aria-hidden="true"></span><div><p class="tl__w">Weeks 4 to 8</p><h3>It starts to add up</h3><p>This is when skin and body usually begin to respond. We adjust the plan in every weekly call.</p></div></li>
-          <li><span class="tl__d" aria-hidden="true"></span><div><p class="tl__w">Week 12</p><h3>You next to day one</h3><p>We compare your photos, see what you’ve reached and decide what comes next.</p></div></li>
-        </ol>
-        <p class="tl__n">A typical path. Yours depends on your goal and your starting point.</p>
+        <div class="tl__card">
+          <h2 class="sci__title" id="tlT">Your first 12 weeks</h2>
+          <div class="tl__p" id="tlP" aria-hidden="true"><i></i><span>Projection</span></div>
+          <div class="tl__c">
+            <div class="tl__r"><input type="range" id="tlR" min="0" max="12" step="0.05" value="0" aria-label="Week" aria-valuetext="Day 1" /><div class="tl__e" aria-hidden="true"><span>Day 1</span><span>Week 12</span></div></div>
+            <div class="tl__s" id="tlS">
+              <div class="on"><h3>Day 1: your first call</h3><p>15 minutes. We talk about where you are and where you want to go.</p></div>
+              <div><h3>Week 1: goal and plan</h3><p>We analyze your face, define your dream look and set up your plan.</p></div>
+              <div><h3>Week <b>2</b>: the first change</h3><p>Hair and style show right away. Your skin routine and training start.</p></div>
+              <div><h3>Week <b>4</b>: it adds up</h3><p>Skin and body usually begin to respond. We adjust the plan in every weekly call.</p></div>
+              <div><h3>Week 12: next to day one</h3><p>We compare your photos and decide what comes next.</p></div>
+            </div>
+            <p class="tl__n">A typical path with a simulated picture. Yours depends on your goal and starting point.</p>
+          </div>
+        </div>
       </section>
 
       <!-- FAQ -->
@@ -4548,18 +4562,28 @@ document.addEventListener('click', e => {
 })();
 /* timeline */
 (() => {
-  const ol = document.getElementById('tlL'), li = [...ol.children], wide = matchMedia('(min-width:900px)');
-  let wait = 0;
-  const draw = () => {
-    wait = 0;
-    const b = ol.getBoundingClientRect(), h = innerHeight;
-    if (b.bottom < -200 || b.top > h + 200) return;
-    const last = li[li.length - 1].offsetTop, f = Math.min(1, Math.max(0, wide.matches ? (h * .85 - b.top) / (h * .45) : (h * .62 - b.top) / last));
-    ol.style.setProperty('--f', f.toFixed(4)); ol.style.setProperty('--b', (b.height - last - 12) + 'px');
-    li.forEach((e, i) => e.classList.toggle('on', f > 0 && f >= (wide.matches ? i / (li.length - 1) : e.offsetTop / last) - .002));
+  const r = document.getElementById('tlR'), p = document.getElementById('tlP'), t = [...document.getElementById('tlS').children], f = document.querySelector('#pjCards .pj__frame');
+  [['a', f.querySelector(':scope > img')], ['b', f.querySelector('.pj__before img')]].forEach(([c, i]) => { const m = new Image(); m.src = i.src; m.alt = ''; m.className = c; p.prepend(m); });
+  const set = v => {
+    const w = Math.round(v), k = w < 1 ? 0 : w < 2 ? 1 : w < 4 ? 2 : w < 12 ? 3 : 4;
+    p.style.setProperty('--x', (22 + v / 12 * 56) + '%'); // the line moves with the finger
+    p.style.setProperty('--o', Math.min(1, v * 1.5, (12 - v) * 1.5));
+    r.style.setProperty('--v', (v / 12 * 100) + '%');
+    t.forEach((e, i) => e.classList.toggle('on', i === k)); const b = t[k].querySelector('b'); if (b) b.textContent = w;
+    r.setAttribute('aria-valuetext', w ? 'Week ' + w : 'Day 1');
   };
-  const ask = () => { if (!wait) wait = requestAnimationFrame(draw); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+  let own = false;
+  r.addEventListener('input', () => { own = true; set(+r.value); });
+  r.addEventListener('pointerdown', () => { own = true; });
+  r.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); own = true; r.value = Math.min(12, Math.max(0, Math.round(+r.value) + d)); set(+r.value); } });
+  set(0);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { r.value = 5; set(5); return; }
+  // moves once by itself so people see that it can be dragged
+  new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting) return; o.disconnect(); let a = null;
+    const go = n => { if (own) return; a ??= n + 500; const q = Math.min(1, Math.max(0, (n - a) / 2600)), v = 5 * (q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2); r.value = v; set(v); if (q < 1) requestAnimationFrame(go); };
+    requestAnimationFrame(go);
+  }, { threshold: .6 }).observe(p);
 })();
 /* FAQ */
 (() => {
