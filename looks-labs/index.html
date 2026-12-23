@@ -2670,7 +2670,7 @@ footer.ft{padding-bottom:86px !important}
 .wf::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.24) 13deg,transparent 21deg 25deg,rgba(214,224,255,.3) 36deg,transparent 47deg 51deg,rgba(214,224,255,.18) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,190vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,190vw));filter:blur(9px)}
 .wf h2{font-size:17px;font-weight:400;color:#e3e8f8}
 .wf ul{list-style:none;margin:8px 0 0;padding:0}
-.wf button{display:block;padding:3px 0;border:0;background:none;color:#fff;opacity:.46;font:inherit;font-size:clamp(42px,13.400vw,56px);letter-spacing:-.05em;line-height:1.02;text-align:left;white-space:nowrap;cursor:pointer;transition:opacity .4s;-webkit-tap-highlight-color:transparent}.wf [aria-pressed=true]{opacity:1}.wf button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.wf button{display:block;padding:3px 0;border:0;background:none;color:#fff;opacity:.46;font:inherit;font-size:clamp(42px,13.400vw,56px);letter-spacing:-.038em;line-height:1.02;text-align:left;white-space:nowrap;cursor:pointer;transition:opacity .4s;-webkit-tap-highlight-color:transparent}.wf [aria-pressed=true]{opacity:1}.wf button:focus,.wf button:focus-visible{outline:none}.wf button:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}.wf.tap button{text-decoration:none}
 @media (hover:hover){.wf button:hover{opacity:1}}
 .wf__x{display:grid;margin-top:16px;max-width:19em;font-size:18px;line-height:1.42;color:#e3e8f8;text-wrap:balance}.wf__x p{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.wf__x .on{opacity:1;visibility:visible;transition:opacity .45s .15s}
 .wf__p{position:relative;height:310px;margin-top:4px}.wf__p img{position:absolute;left:50%;top:0;width:390px;max-width:none;margin-left:-195px;opacity:0;transition:opacity .6s ease .12s}.wf__p img.on{opacity:1;transition:opacity .6s ease}
@@ -2981,8 +2981,8 @@ footer.ft{padding-bottom:86px !important}
       <!-- WHO IT IS FOR -->
       <section class="wf" id="who" aria-labelledby="wfT">
         <div class="wf__t"><h2 id="wfT">Who it’s for</h2>
-          <ul id="wfN"><li><button type="button" aria-pressed="true" data-p="6">CEOs</button></li><li><button type="button" aria-pressed="false" data-p="0">Founders</button></li><li><button type="button" aria-pressed="false" data-p="1">Executives</button></li><li><button type="button" aria-pressed="false" data-p="5">Investors</button></li><li><button type="button" aria-pressed="false" data-p="4">Speakers</button></li><li><button type="button" aria-pressed="false" data-p="3">Creators</button></li></ul>
-          <div class="wf__x" id="wfX"><p class=on>Your board sees you before it hears you.</p><p>Investors look at you before they look at your deck.</p><p>Look ready for the next role before you have it.</p><p>The best founders choose who they let in.</p><p>The room decides in the first few seconds.</p><p>Your face is the first thing people click on.</p></div></div>
+          <ul id="wfN"><li><button type="button" aria-pressed="true" data-p="6">CEOs</button></li><li><button type="button" aria-pressed="false" data-p="0">Founders</button></li><li><button type="button" aria-pressed="false" data-p="1">Executives</button></li><li><button type="button" aria-pressed="false" data-p="5">Investors</button></li><li><button type="button" aria-pressed="false" data-p="4">Speakers</button></li><li><button type="button" aria-pressed="false" data-p="3">You</button></li></ul>
+          <div class="wf__x" id="wfX"><p class=on>Your board sees you before it hears you.</p><p>Investors look at you before they look at your deck.</p><p>Look ready for the next role before you have it.</p><p>The best founders choose who they let in.</p><p>The room decides in the first few seconds.</p><p>If people see you, this is for you.</p></div></div>
         <div class="wf__p" id="wfP" aria-hidden="true"></div>
       </section>
 
@@ -4601,7 +4601,7 @@ document.addEventListener('click', e => {
   const im = b.map(e => { const m = new Image(); m.src = h[e.dataset.p].src; m.alt = ''; box.append(m); return m; });
   let k = 0, own = matchMedia('(prefers-reduced-motion:reduce)').matches, seen = false;
   const show = n => { k = n; b.forEach((e, i) => e.setAttribute('aria-pressed', i === n)); x.forEach((e, i) => e.classList.toggle('on', i === n)); im.forEach((e, i) => e.classList.toggle('on', i === n)); };
-  b.forEach((e, i) => { e.addEventListener('click', () => { own = true; show(i); }); });
+  b.forEach((e, i) => { e.addEventListener('pointerdown', () => document.getElementById('who').classList.add('tap')); e.addEventListener('keydown', () => document.getElementById('who').classList.remove('tap')); e.addEventListener('click', () => { own = true; show(i); }); });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }, { threshold: .4 }).observe(document.getElementById('who'));
   setInterval(() => { if (seen && !own) show((k + 1) % b.length); }, 2500);
   show(0);
