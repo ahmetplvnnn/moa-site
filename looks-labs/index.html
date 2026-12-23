@@ -2664,6 +2664,19 @@ footer.ft{padding-bottom:86px !important}
 .wl__t .w{opacity:var(--o,1)}
 .wl__f{display:inline-block;position:relative;width:1.36em;height:.98em;border-radius:.5em;overflow:hidden;vertical-align:-.16em;margin:0 .04em;background:linear-gradient(#7484c2,#36406a);opacity:var(--o,1);transform:scale(var(--s,1))}.wl__f img{position:absolute;left:-.27em;top:.05em;width:1.9em;max-width:none}
 @media (min-width:821px){.wl{padding:150px 0 150px}.wl__t{font-size:clamp(58px,6.300vw,84px);line-height:1.08}}
+/* Who it is for: big names, the person changes with them */
+.wf{position:relative;isolation:isolate;overflow:hidden;margin:0 calc(50% - 50vw);padding:46px calc(50vw - 50%) 0;color:#fff;background:linear-gradient(155deg,#36406a,#293461 55%,#1f274d);scroll-margin-top:52px}
+.wf::before,.wf::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.wf::before{background:radial-gradient(circle at 0 0,rgba(226,234,255,.8),rgba(160,178,238,.46) min(130px,28vw),rgba(118,138,212,.25) min(300px,62vw),transparent min(720px,125vw))}
+.wf::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.24) 13deg,transparent 21deg 25deg,rgba(214,224,255,.3) 36deg,transparent 47deg 51deg,rgba(214,224,255,.18) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,190vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,190vw));filter:blur(9px)}
+.wf h2{font-size:17px;font-weight:400;color:#e3e8f8}
+.wf ul{list-style:none;margin:8px 0 0;padding:0}
+.wf button{display:block;padding:3px 0;border:0;background:none;color:#fff;opacity:.46;font:inherit;font-size:clamp(35px,11.300vw,46px);letter-spacing:-.05em;line-height:1.06;text-align:left;white-space:nowrap;cursor:pointer;transition:opacity .4s;-webkit-tap-highlight-color:transparent}.wf [aria-pressed=true]{opacity:1}.wf button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+@media (hover:hover){.wf button:hover{opacity:1}}
+.wf__x{display:grid;margin-top:16px;max-width:19em;font-size:18px;line-height:1.42;color:#e3e8f8;text-wrap:balance}.wf__x p{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.wf__x .on{opacity:1;visibility:visible;transition:opacity .45s .15s}
+.wf__p{position:relative;height:310px;margin-top:4px}.wf__p img{position:absolute;left:50%;top:0;width:390px;max-width:none;margin-left:-195px;opacity:0;transition:opacity .6s ease .12s}.wf__p img.on{opacity:1;transition:opacity .6s ease}
+@media (min-width:900px){.wf{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding-top:50px;min-height:680px}.wf h2{font-size:20px}.wf ul{margin-top:14px}.wf button{font-size:78px;padding:2px 0}.wf__x{font-size:22px;margin-top:26px}.wf__p{align-self:end;height:600px;margin:0}.wf__p img{width:680px;margin-left:-340px}}
+@media (prefers-reduced-motion:reduce){.wf button,.wf__x p,.wf__p img{transition:none}}
 /* How LOOKS works: four glass cards, headline on top, picture running out at the bottom */
 .hw{position:relative;isolation:isolate;overflow:hidden;margin:20px calc(50% - 50vw) 0;padding:32px calc(50vw - 50%) 30px;color:#fff;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
 .hw::before,.hw::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -3126,6 +3139,14 @@ footer.ft{padding-bottom:86px !important}
         <div class="wl__t" id="wlB"><h2 id="wlT">We change lives.</h2> <span class="wl__f" data-p="0" aria-hidden="true"></span> <p>We look at how you train, eat, sleep and live. We go deep into your habits <span class="wl__f" data-p="1" aria-hidden="true"></span> and the world around you. Then we change what holds you back. <span class="wl__f" data-p="5" aria-hidden="true"></span> And you see it in the mirror first.</p></div>
       </section>
 
+      <!-- WHO IT IS FOR -->
+      <section class="wf" id="who" aria-labelledby="wfT">
+        <div class="wf__t"><h2 id="wfT">Who it’s for</h2>
+          <ul id="wfN"><li><button type="button" aria-pressed="true" data-p="0">Founders</button></li><li><button type="button" aria-pressed="false" data-p="5">Wealth managers</button></li><li><button type="button" aria-pressed="false" data-p="4">Speakers</button></li><li><button type="button" aria-pressed="false" data-p="3">Starting over</button></li></ul>
+          <div class="wf__x" id="wfX"><p class=on>Investors look at you before they look at your deck.</p><p>People trust you with their money. It starts with your face.</p><p>The room decides in the first few seconds.</p><p>New city, new job, new you.</p></div></div>
+        <div class="wf__p" id="wfP" aria-hidden="true"></div>
+      </section>
+
       <!-- TIMELINE: what to expect in the first 12 weeks -->
       <section class="tl" id="timeline" aria-labelledby="tlT">
         <h2 class="sci__title" id="tlT">Your first 12 weeks</h2>
@@ -3159,7 +3180,7 @@ footer.ft{padding-bottom:86px !important}
       <footer class="ft ft3">
         <div class="fo">
           <div class="fo__lead"><p>Your face, clearly explained.</p><a href="#signs" data-quiz class="fo__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#what">What we do</a><a href="#timeline">What to expect</a><a href="#faq">FAQ</a></nav>
+          <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#what">What we do</a><a href="#who">Who it’s for</a><a href="#timeline">What to expect</a><a href="#faq">FAQ</a></nav>
           <nav class="fo__col" aria-label="Legal"><button type="button" data-imprint>Contact</button><button type="button" data-imprint>Impressum</button><span>Terms</span><span>Privacy</span></nav>
         </div>
         <p class="fo__small">© 2026 LOOKS. Not medical advice. Before and after pictures are simulated projections, not client results.</p>
@@ -4578,6 +4599,17 @@ document.addEventListener('click', e => {
   };
   const ask = () => { if (!wait) wait = requestAnimationFrame(draw); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+})();
+/* who it is for: changes by itself until someone taps a name */
+(() => {
+  const b = [...document.querySelectorAll('#wfN button')], x = [...document.getElementById('wfX').children], box = document.getElementById('wfP'), h = document.querySelectorAll('.hero__img > img');
+  const im = b.map(e => { const m = new Image(); m.src = h[e.dataset.p].src; m.alt = ''; box.append(m); return m; });
+  let k = 0, own = matchMedia('(prefers-reduced-motion:reduce)').matches, seen = false;
+  const show = n => { k = n; b.forEach((e, i) => e.setAttribute('aria-pressed', i === n)); x.forEach((e, i) => e.classList.toggle('on', i === n)); im.forEach((e, i) => e.classList.toggle('on', i === n)); };
+  b.forEach((e, i) => { e.addEventListener('click', () => { own = true; show(i); }); });
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }, { threshold: .4 }).observe(document.getElementById('who'));
+  setInterval(() => { if (seen && !own) show((k + 1) % b.length); }, 2800);
+  show(0);
 })();
 /* timeline: the boxes fill once when they come into view */
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { e[0].target.classList.add('on'); o.disconnect(); } }, { threshold: .35 }).observe(document.getElementById('tlG'));
