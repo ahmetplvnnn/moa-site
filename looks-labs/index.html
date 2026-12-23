@@ -2630,21 +2630,16 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-/* FAQ as a conversation: tap a question, get the answer */
-.qa{padding:56px 0 40px;scroll-margin-top:70px}
-.qa__chat{display:grid;margin-top:24px;padding:22px 16px;border-radius:30px;background:#e6ebf6;overflow:hidden}
-.qa__m{grid-area:1/1;display:flex;flex-direction:column;gap:12px;visibility:hidden}.qa__m.on{visibility:visible}
-.qa__q{align-self:flex-end;max-width:86%;padding:12px 18px;border-radius:22px 22px 6px 22px;background:linear-gradient(#36406a,#293461);color:#fff;font-size:17px;line-height:1.3}
-.qa__a{display:flex;align-items:flex-end;gap:9px;max-width:96%}.qa__a span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#293461 var(--wave) 50%/240%;color:#fff;font-size:15px}
-.qa__a p{padding:14px 18px;border-radius:22px 22px 22px 6px;background:#fff;color:#1d2545;font-size:17px;line-height:1.45;text-wrap:pretty}
-.qa__m.on .qa__q{animation:qaIn .35s cubic-bezier(.2,.8,.3,1) both}.qa__m.on .qa__a{animation:qaIn .4s .3s cubic-bezier(.2,.8,.3,1) both}
-@keyframes qaIn{from{opacity:0;transform:translateY(14px)}}
-.qa__b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.qa__b button{min-height:44px;padding:9px 16px;border:0;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px #c5cde0;color:#293461;font:inherit;font-size:16px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,box-shadow .2s}
-.qa__b [aria-pressed=true]{background:#293461;color:#fff;box-shadow:none}.qa__b button:focus-visible{outline:2px solid #293461;outline-offset:3px}
-@media (hover:hover){.qa__b [aria-pressed=false]:hover{background:#eef1f8}}
-@media (max-width:899px){.qa__b{display:grid;grid-template-columns:1fr 1fr}.qa__b button{padding:9px 6px;font-size:15px;letter-spacing:-.01em}}
-@media (min-width:900px){.qa{display:grid;grid-template-columns:1fr 1.05fr;column-gap:60px;grid-template-rows:auto 1fr;padding:90px 0 70px}.qa .sci__title{text-align:left}.qa__chat{grid-column:2;grid-row:1/3;margin:0;padding:36px 32px;align-content:center;min-height:340px}.qa__b{margin-top:26px;align-content:flex-start}}
-@media (prefers-reduced-motion:reduce){.qa__m.on .qa__q,.qa__m.on .qa__a{animation:none}}
+/* FAQ: type only. The open question is dark, the others step back */
+.qa{padding:64px 0 48px;scroll-margin-top:70px}.qa h2{font-size:16px;font-weight:400;color:#5a6273}
+.qa ul{list-style:none;margin:14px 0 0;padding:0}.qa h3{font-weight:400;margin:0}
+.qa button{display:block;width:100%;padding:11px 0;border:0;background:none;font:inherit;font-size:clamp(28px,7.7vw,31px);letter-spacing:-.035em;line-height:1.12;text-align:left;color:#8089a0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .35s}
+.qa .on button{color:#1d2545}.qa button:focus-visible{outline:2px solid #293461;outline-offset:2px;border-radius:6px}
+.qa__a{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1),opacity .3s,visibility 0s .4s}.qa__a p{overflow:hidden;max-width:32em;font-size:18px;line-height:1.45;color:#3b4254;text-wrap:pretty}
+.qa .on .qa__a{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1),opacity .35s .1s}.qa .on .qa__a p{padding:2px 12px 20px 0}
+@media (hover:hover){.qa button:hover{color:#1d2545}}
+@media (min-width:900px){.qa{padding:110px 0 90px}.qa h2{font-size:18px}.qa ul{margin-top:22px}.qa li{display:grid;grid-template-columns:1.25fr 1fr;column-gap:50px}.qa button{font-size:46px;padding:10px 0}.qa__a p{font-size:19px}.qa .on .qa__a p{padding:20px 0 24px}}
+@media (prefers-reduced-motion:reduce){.qa button,.qa .qa__a,.qa .on .qa__a{transition:none}}
 /* How LOOKS works: four glass cards, headline on top, picture running out at the bottom */
 .hw{position:relative;isolation:isolate;overflow:hidden;margin:20px calc(50% - 50vw) 0;padding:32px calc(50vw - 50%) 30px;color:#fff;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
 .hw::before,.hw::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -3104,9 +3099,15 @@ footer.ft{padding-bottom:86px !important}
 
       <!-- FAQ -->
       <section class="qa" id="faq" aria-labelledby="qaT">
-        <h2 class="sci__title" id="qaT">Got a question?</h2>
-        <div class="qa__chat" id="qaChat" aria-live="polite"><div class="qa__m on"><p class="qa__q">What is LOOKS?</p><div class="qa__a"><span aria-hidden="true">L</span><p>1-on-1 coaching for how you look: hair, skin, body and style. You set a goal with us, get a plan and follow it with a weekly check-in.</p></div></div><div class="qa__m"><p class="qa__q">What’s the call like?</p><div class="qa__a"><span aria-hidden="true">L</span><p>It takes 15 minutes. We talk about your goal, look at where you are today and tell you honestly whether LOOKS is a fit.</p></div></div><div class="qa__m"><p class="qa__q">Do I need photos?</p><div class="qa__a"><span aria-hidden="true">L</span><p>No. You can book without them. If you add a few, we can prepare better.</p></div></div><div class="qa__m"><p class="qa__q">What’s in my plan?</p><div class="qa__a"><span aria-hidden="true">L</span><p>Only what your goal needs. That can be training, nutrition, skin care, a new haircut or color, and style. You see every step in the software.</p></div></div><div class="qa__m"><p class="qa__q">How long does it take?</p><div class="qa__a"><span aria-hidden="true">L</span><p>A haircut shows the same day. Skin and body fat take weeks to months. We give you a realistic timeline for your goal, not a promise.</p></div></div><div class="qa__m"><p class="qa__q">Do I need surgery?</p><div class="qa__a"><span aria-hidden="true">L</span><p>No. Your plan works without them. LOOKS is coaching and doesn’t replace medical advice.</p></div></div><div class="qa__m"><p class="qa__q">What does it cost?</p><div class="qa__a"><span aria-hidden="true">L</span><p>We go through the price in your call, before you decide anything.</p></div></div><div class="qa__m"><p class="qa__q">Who is it for?</p><div class="qa__a"><span aria-hidden="true">L</span><p>Men and women aged 18 and over who want to look their best and are ready to work on it.</p></div></div></div>
-        <div class="qa__b" id="qaB" role="group" aria-label="Choose a question"><button type="button" aria-pressed="true">What is LOOKS?</button><button type="button" aria-pressed="false">What’s the call like?</button><button type="button" aria-pressed="false">Do I need photos?</button><button type="button" aria-pressed="false">What’s in my plan?</button><button type="button" aria-pressed="false">How long does it take?</button><button type="button" aria-pressed="false">Do I need surgery?</button><button type="button" aria-pressed="false">What does it cost?</button><button type="button" aria-pressed="false">Who is it for?</button></div>
+        <h2 id="qaT">Good to know</h2>
+        <ul id="qaL">
+          <li class="on"><h3><button type="button" aria-expanded="true" aria-controls="qa0">What does it cost?</button></h3><div class="qa__a" id="qa0"><p>We go through the price in your call, before you decide anything.</p></div></li>
+          <li><h3><button type="button" aria-expanded="false" aria-controls="qa1">What happens in the call?</button></h3><div class="qa__a" id="qa1"><p>It takes 15 minutes. We talk about your goal, look at where you are today and tell you honestly whether LOOKS is a fit.</p></div></li>
+          <li><h3><button type="button" aria-expanded="false" aria-controls="qa2">How long does it take?</button></h3><div class="qa__a" id="qa2"><p>A haircut shows the same day. Skin and body fat take weeks to months. You get a realistic timeline for your goal.</p></div></li>
+          <li><h3><button type="button" aria-expanded="false" aria-controls="qa3">Do I need surgery?</button></h3><div class="qa__a" id="qa3"><p>No. Your plan works without it. LOOKS is coaching and doesn’t replace medical advice.</p></div></li>
+          <li><h3><button type="button" aria-expanded="false" aria-controls="qa4">Do I have to send photos?</button></h3><div class="qa__a" id="qa4"><p>No, you can book without them. A few photos help us prepare.</p></div></li>
+          <li><h3><button type="button" aria-expanded="false" aria-controls="qa5">Who is it for?</button></h3><div class="qa__a" id="qa5"><p>Men and women aged 18 and over who want to look their best and are ready to work on it.</p></div></li>
+        </ul>
       </section>
 
       <!-- FOOTER -->
@@ -4520,8 +4521,8 @@ document.addEventListener('click', e => {
 })();
 /* FAQ */
 (() => {
-  const b = [...document.getElementById('qaB').children], m = [...document.getElementById('qaChat').children];
-  b.forEach((x, i) => x.addEventListener('click', () => { b.forEach((y, n) => y.setAttribute('aria-pressed', n === i)); m.forEach((y, n) => y.classList.toggle('on', n === i)); }));
+  const l = [...document.getElementById('qaL').children];
+  l.forEach(x => x.querySelector('button').addEventListener('click', () => l.forEach(y => { const on = y === x && !x.classList.contains('on'); y.classList.toggle('on', on); y.querySelector('button').setAttribute('aria-expanded', on); })));
 })();
 /* software preview: tabs, changing by themselves until someone taps one */
 (() => {
