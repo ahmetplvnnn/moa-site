@@ -2631,8 +2631,8 @@ footer.ft{padding-bottom:86px !important}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
 .hw{padding:64px 0 24px}
-.hw__l{list-style:none;max-width:600px;margin:32px auto 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.hw__l>li{position:relative}.hw__l>li+li::before{content:"";position:absolute;left:50%;top:-44px;width:2px;height:44px;margin-left:-1px;background:#293461}
+.hw__l{--g:max(18px,50vw - 540px);list-style:none;margin:32px calc(50% - 50vw) 0;padding:0 var(--g) 10px;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;-webkit-overflow-scrolling:touch}.hw__l::-webkit-scrollbar{display:none}
+.hw__l>li{position:relative;flex:none;width:min(80vw,420px);scroll-snap-align:start}.hw__l>li+li::before{content:"";position:absolute;left:-28px;top:150px;width:28px;height:2px;background:#293461}.hw__nav{display:flex;justify-content:center;gap:12px;margin-top:16px}.hw__nav button{width:48px;height:48px;border:0;border-radius:50%;background:#e6ebf6;color:#293461;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}.hw__nav button:disabled{opacity:.4;cursor:default}.hw__nav svg{width:22px;height:22px}
 .hw__c{display:flex;flex-direction:column;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 1px #d5dcea}
 .hw__c--navy{background:linear-gradient(#36406a,#293461);color:#fff;box-shadow:none}.hw__c--sky{background:#e6ebf6;box-shadow:none}
 .hw__x{padding:24px 24px 28px}.hw__x>p:first-child{font-size:15px;color:#5a6273}.hw__c--navy .hw__x>p{color:#dbe2f5 !important}
@@ -2650,7 +2650,7 @@ footer.ft{padding-bottom:86px !important}
 .hw__ctl{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:12px}.hw__ctl i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(20,27,62,.72);color:#fff}.hw__ctl .end{background:#d2383c}.hw__ctl svg{width:23px;height:23px}
 .hw svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hw__cta{margin:22px auto 0;max-width:420px}
-@media (min-width:821px){.hw__v{height:360px}.hw__x{padding:28px 34px 36px}.hw__need,.hw__app{padding-inline:34px}}
+@media (min-width:821px){.hw__v{height:320px}.hw__x{padding:28px 34px 36px}.hw__need,.hw__app{padding-inline:34px}}
 /* The questions as a full window */
 .fu{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:linear-gradient(#4a5894,#293461 68%);overflow-y:auto;overscroll-behavior:contain}
 .fu:focus{outline:none}.fu[open]{animation:shFade .25s}
@@ -3045,7 +3045,7 @@ footer.ft{padding-bottom:86px !important}
       <!-- HOW IT WORKS -->
       <section class="hw" id="how" aria-labelledby="hwT">
         <h2 class="sci__title" id="hwT">How LOOKS works</h2>
-        <ol class="hw__l">
+        <ol class="hw__l" id="hwL" tabindex="0" aria-label="How LOOKS works, step by step">
           <li class="hw__c hw__c--navy"><div class="hw__v hw__ba" id="hwBa" aria-hidden="true"><span>Today</span><span>Dream look</span></div>
             <div class="hw__x"><p>Step 1</p><h3>We find your dream look.</h3><p>Together, right at the start: an analysis of your face and a clear picture of where you want to go.</p></div></li>
           <li class="hw__c"><ul class="hw__v hw__need"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 6.500 6 10.500a6 6 0 0 1-12 0C6 9.500 9 7 12 3z"/></svg></i><span><b>Less body fat</b>A leaner face</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v7c0 4 3 9 6 9s6-5 6-9V4M9 15.500c2 1.200 4 1.200 6 0"/></svg></i><span><b>A more defined face</b>Jaw, chin and cheekbones</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-9 2-16 7-16s7 7 7 16M9 20c0-6 1-9 3-9s3 3 3 9"/></svg></i><span><b>A new hair color</b>A tone that suits you</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg></i><span><b>More natural sunlight</b>Daily, with sun protection</span></li></ul>
@@ -3055,6 +3055,7 @@ footer.ft{padding-bottom:86px !important}
           <li class="hw__c hw__c--navy"><div class="hw__v hw__call" id="hwCall" aria-hidden="true"><div class="hw__me"></div><div class="hw__ctl"><i><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0M12 17v3"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 7h10v10H4zM14 11l6-3v8l-6-3"/></svg></i><i class="end"><svg viewBox="0 0 24 24"><path d="M4 14c5-5 11-5 16 0l-2.500 2.500-3-1.500v-2.500h-5V15l-3 1.500z"/></svg></i></div></div>
             <div class="hw__x"><p>Every week</p><h3>We check in by call.</h3><p>Once a week we look at your progress together and adjust the plan.</p></div></li>
         </ol>
+        <div class="hw__nav"><button type="button" id="hwPrev" aria-label="Previous step" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="hwNext" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <a href="#signs" data-quiz class="sh__cta hw__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
 
@@ -4455,6 +4456,16 @@ document.addEventListener('click', e => {
   q('[data-call]').addEventListener('click', () => openCall());
   window.fqRestart = () => { pick.length = 0; root.querySelectorAll('.fq__o button.on').forEach(b => b.classList.remove('on')); show(0); };
   show(0);
+})();
+</script>
+<script>
+/* How LOOKS works: swipe or arrows */
+(() => {
+  const l = document.getElementById('hwL'), a = document.getElementById('hwPrev'), b = document.getElementById('hwNext');
+  const go = d => l.scrollBy({ left: d * (l.children[1].offsetLeft - l.children[0].offsetLeft), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const up = () => { a.disabled = l.scrollLeft < 8; b.disabled = l.scrollLeft > l.scrollWidth - l.clientWidth - 8; };
+  a.onclick = () => go(-1); b.onclick = () => go(1);
+  l.addEventListener('scroll', up, { passive: true }); addEventListener('resize', up); up();
 })();
 </script>
 <script>document.addEventListener("click",e=>{const a=e.target.closest('a[aria-disabled="true"][tabindex="-1"]');if(a){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
