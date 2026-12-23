@@ -2813,7 +2813,7 @@ footer.ft{padding-bottom:86px !important}
       <div class="header__inner">
         <a href="#" class="logo" aria-label="LOOKS Home">LOOKS</a>
         <div class="header__right">
-          <a href="#signs" data-quiz class="header__cta">Get My Analysis</a>
+          <a href="#signs" data-quiz class="header__cta">Start Coaching</a>
           <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
             <span></span><span></span><span></span>
           </button>
@@ -2854,7 +2854,7 @@ footer.ft{padding-bottom:86px !important}
 
 
         <a href="#signs" data-quiz class="hero__btn">
-          Get My Analysis
+          Start Coaching
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <!-- RATING: layout placeholder. Remove the "Sample" tag once the stars and the number of people are real. -->
@@ -3071,7 +3071,7 @@ footer.ft{padding-bottom:86px !important}
           </div>
           <div class="sh__bar">
             <!-- goes to the questions -->
-            <a href="#signs" data-quiz class="sh__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#signs" data-quiz class="sh__cta">Start Coaching<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <button type="button" class="sh__next" id="sheetNext"><span></span></button>
           </div>
         </dialog>
@@ -3089,7 +3089,7 @@ footer.ft{padding-bottom:86px !important}
         <div class="cam__bar" data-m="check" hidden><button type="button" data-again>Retake</button><button type="button" class="cam__ok">Use photo</button></div>
         <input type="file" accept="image/*" hidden />
       </dialog>
-      <dialog class="fu" id="funnel" aria-label="Get My Analysis" tabindex="-1"><button type="button" class="sh__x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+      <dialog class="fu" id="funnel" aria-label="Start Coaching" tabindex="-1"><button type="button" class="sh__x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
       <!-- BOOKING: last step of the funnel. Days and times are samples until a calendar is connected. -->
       <dialog class="sh cl" id="call" aria-labelledby="clT" tabindex="-1">
         <button type="button" class="sh__x" data-x aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -3153,7 +3153,7 @@ footer.ft{padding-bottom:86px !important}
           <p class="of__k">Our offer</p>
           <h2 id="ofT">12 months.<br />Changing your life, from now.</h2>
           <ul><li><h3>52 weekly calls</h3><p>We look at your progress and plan what comes next.</p></li><li><h3>Your training and living plan</h3><p>Built for you, and rebuilt whenever your life changes.</p></li><li><h3>Your software</h3><p>Weight, food, training and goals in one place.</p></li><li><h3>Your coach, 1-on-1</h3><p>One person who knows your days, your habits and your goal.</p></li></ul>
-          <a href="#signs" data-quiz class="sh__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#signs" data-quiz class="sh__cta">Start Coaching<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </section>
 
@@ -3174,7 +3174,7 @@ footer.ft{padding-bottom:86px !important}
       <!-- Address, hours, phone and social links are PLACEHOLDERS – replace with the real details -->
       <footer class="ft ft3">
         <div class="fo">
-          <div class="fo__lead"><p>It starts with one call.</p><a href="#signs" data-quiz class="fo__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="fo__lead"><p>It starts with one call.</p><a href="#signs" data-quiz class="fo__cta">Start Coaching<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#what">What we do</a><a href="#who">Who it’s for</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#offer">Our offer</a><a href="#faq">FAQ</a></nav>
           <nav class="fo__col" aria-label="Legal"><button type="button" data-imprint>Contact</button><button type="button" data-imprint>Impressum</button><span>Terms</span><span>Privacy</span></nav>
         </div>
@@ -3455,7 +3455,7 @@ footer.ft{padding-bottom:86px !important}
       <li><a href="#team">Our Team</a></li>
       <li><a href="#locations">Locations</a></li>
       <li><a href="#">Contact</a></li>
-      <li><a href="#signs" data-quiz class="menu__cta">Get My Analysis</a></li>
+      <li><a href="#signs" data-quiz class="menu__cta">Start Coaching</a></li>
     </ul>
   </nav>
 
@@ -4363,7 +4363,7 @@ LOOKS_scrub(document.querySelector('.tm__list'));
 })();
 </script>
 <script>
-// Every "Get My Analysis" button leads to the questions
+// Every "Start Coaching" button leads to the questions
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-quiz]'); if (!a) return; e.preventDefault();
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
