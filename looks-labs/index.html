@@ -2630,7 +2630,7 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-.hw{padding:64px 0 24px}
+.hw{margin:32px calc(50% - 50vw) 0;padding:72px calc(50vw - 50%) 76px;background:linear-gradient(#36406a,#293461);color:#fff}
 .hw__l{--g:max(18px,50vw - 540px);list-style:none;margin:32px calc(50% - 50vw) 0;padding:0 var(--g) 10px;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;-webkit-overflow-scrolling:touch}.hw__l::-webkit-scrollbar{display:none}
 .hw__l>li{position:relative;flex:none;width:min(80vw,420px);scroll-snap-align:start}.hw__l>li+li::before{content:"";position:absolute;left:-28px;top:150px;width:28px;height:2px;background:#293461}.hw__nav{display:flex;justify-content:center;gap:12px;margin-top:16px}.hw__nav button{width:48px;height:48px;border:0;border-radius:50%;background:#e6ebf6;color:#293461;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}.hw__nav button:disabled{opacity:.4;cursor:default}.hw__nav svg{width:22px;height:22px}
 .hw__c{display:flex;flex-direction:column;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 1px #d5dcea}
@@ -2650,6 +2650,10 @@ footer.ft{padding-bottom:86px !important}
 .hw__ctl{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:12px}.hw__ctl i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(20,27,62,.72);color:#fff}.hw__ctl .end{background:#d2383c}.hw__ctl svg{width:23px;height:23px}
 .hw svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hw__cta{margin:22px auto 0;max-width:420px}
+/* blue section: lighter cards, white line, white button */
+.hw .sci__title{color:#fff}.hw__c{color:#111}.hw__c--navy{background:#4a5894;color:#fff}.hw__c--navy .hw__x>p{color:#e6ebf8 !important}
+.hw__ba{background:#5b69a6}.hw__call{background:#5b69a6}.hw__l>li+li::before{background:rgba(255,255,255,.75)}
+.hw__nav button{background:rgba(255,255,255,.16);color:#fff}.hw .hw__cta{background:#fff;color:#293461}
 @media (min-width:821px){.hw__v{height:320px}.hw__x{padding:28px 34px 36px}.hw__need,.hw__app{padding-inline:34px}}
 /* The questions as a full window */
 .fu{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:linear-gradient(#4a5894,#293461 68%);overflow-y:auto;overscroll-behavior:contain}
