@@ -2665,11 +2665,11 @@ footer.ft{padding-bottom:86px !important}
 #how .hw__call .big{width:330px;top:10px}#how .hw__me{width:58px;height:76px;right:12px;top:12px;border-radius:12px}#how .hw__me img{width:128px;left:-31px;top:8px}#how .hw__ctl{bottom:10px;gap:9px}#how .hw__ctl i{width:36px;height:36px}#how .hw__ctl svg{width:18px;height:18px}
 #how .hw__nav{margin-top:14px}#how .hw__nav button{width:44px;height:44px}#how .hw__cta{margin-top:18px;height:52px;max-width:340px;font-size:17px}
 @media (hover:none){#how .hw__nav{display:none}}
-/* light falling in from the top left */
-#how{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
+/* light falling in from the top left and the bottom right */
+#how{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,#36406a,#222b54 50%,#36406a)}
 #how::before,#how::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-#how::before{background:radial-gradient(circle at 0 0,rgba(226,234,255,.85),rgba(160,178,238,.5) 130px,rgba(118,138,212,.26) 300px,transparent min(720px,150vw))}
-#how::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.26) 13deg,transparent 21deg 25deg,rgba(214,224,255,.34) 36deg,transparent 47deg 51deg,rgba(214,224,255,.2) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,210vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,210vw));filter:blur(9px)}
+#how::before{background:radial-gradient(circle at 0 0,rgba(226,234,255,.85),rgba(160,178,238,.5) min(130px,24vw),rgba(118,138,212,.26) min(300px,52vw),transparent min(720px,105vw)),radial-gradient(circle at 100% 100%,rgba(226,234,255,.85),rgba(160,178,238,.5) min(130px,24vw),rgba(118,138,212,.26) min(300px,52vw),transparent min(720px,105vw))}
+#how::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.26) 13deg,transparent 21deg 25deg,rgba(214,224,255,.34) 36deg,transparent 47deg 51deg,rgba(214,224,255,.2) 59deg,transparent 68deg),conic-gradient(from 276deg at calc(100% - 20px) calc(100% - 20px),transparent 0 5deg,rgba(214,224,255,.26) 13deg,transparent 21deg 25deg,rgba(214,224,255,.34) 36deg,transparent 47deg 51deg,rgba(214,224,255,.2) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,150vw)),radial-gradient(circle at 100% 100%,#000 10%,transparent min(1000px,150vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(1000px,150vw)),radial-gradient(circle at 100% 100%,#000 10%,transparent min(1000px,150vw));filter:blur(9px)}
 @media (min-width:821px){.hw__v{height:320px}.hw__x{padding:28px 34px 36px}.hw__need,.hw__app{padding-inline:34px}}
 /* The questions as a full window */
 .fu{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:linear-gradient(#4a5894,#293461 68%);overflow-y:auto;overscroll-behavior:contain}
