@@ -2630,15 +2630,19 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-/* FAQ: one big question at a time, a new person looking up with each */
-.qa{margin:0 calc(50% - 50vw);padding:48px max(22px,50vw - 50%) 0;background:linear-gradient(#e9edf7,#dfe6f4);color:#1d2545;overflow:hidden;scroll-margin-top:64px;touch-action:pan-y}
-.qa__s{display:grid}.qa__i{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform 0s .2s,visibility 0s .2s}.qa__i.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s .15s,transform .5s .15s cubic-bezier(.2,.8,.3,1)}
-.qa h3{margin:0;font-size:clamp(40px,11.4vw,46px);font-weight:400;letter-spacing:-.045em;line-height:1;text-wrap:balance}.qa__i p{margin-top:16px;max-width:19em;font-size:18px;line-height:1.42;color:#3b4254;text-wrap:pretty}
-.qa__n{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-top:20px}.qa__n button{width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#293461;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}.qa__n .nx{background:#293461 var(--wave) 50%/240%;color:#fff}.qa__n button:focus-visible{outline:2px solid #293461;outline-offset:3px}
-.qa__n svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qa__n span{margin-left:6px;font-size:16px;color:#5a6273;font-variant-numeric:tabular-nums}
-.qa__p{position:relative;height:326px;margin-top:-4px}.qa__p img{position:absolute;right:-34px;bottom:-26px;width:330px;max-width:none;opacity:0;transition:opacity .5s ease .1s}.qa__p img.on{opacity:1;transition:opacity .5s ease}
-@media (min-width:900px){.qa{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding-top:40px}.qa h3{font-size:76px}.qa__i p{font-size:21px;margin-top:24px}.qa__n{margin-top:34px}.qa__p{height:560px;margin:0}.qa__p img{width:560px;right:-10px;bottom:-40px}}
-@media (prefers-reduced-motion:reduce){.qa__i,.qa__i.on,.qa__p img{transition:none}}
+/* FAQ: cards with a face, like the science topics; the answer opens inside the card */
+.qa{padding:60px 0 44px;scroll-margin-top:64px}
+.qa ul{list-style:none;max-width:680px;margin:26px auto 0;padding:0;display:grid;gap:12px}
+.qa li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);min-height:104px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #d5dcea,0 14px 26px -16px rgba(41,52,97,.55);-webkit-tap-highlight-color:transparent}
+.qa__f{position:relative;overflow:hidden;background:linear-gradient(#5b69a6,#36406a)}.qa__f img{position:absolute;left:-27px;top:6px;width:158px;max-width:none;transition:transform .45s cubic-bezier(.3,.7,.2,1);transform-origin:50% 0}.qa .on .qa__f img{transform:translateY(4px) scale(1.34)}
+.qa__x{align-self:center}.qa h3{margin:0;font-weight:400}
+.qa button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:104px;padding:12px 16px 12px 18px;border:0;background:none;color:#111;font:inherit;font-size:19px;letter-spacing:-.02em;line-height:1.2;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qa button:focus-visible{outline:2px solid #293461;outline-offset:-5px;border-radius:24px}
+.qa i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#293461 var(--wave) 50%/240%;transition:transform .35s cubic-bezier(.3,.7,.2,1)}.qa .on i{transform:rotate(90deg)}.qa i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qa__a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1),margin .4s,visibility 0s .4s}.qa .on .qa__a{grid-template-rows:1fr;margin-top:-24px;visibility:visible;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1),margin .4s}
+.qa__a p{overflow:hidden;margin:0 20px 0 18px;font-size:16.500px;line-height:1.42;color:#3b4254;text-wrap:pretty}.qa__a p::after{content:"";display:block;height:20px}
+@media (min-width:821px){.qa{padding:90px 0 80px}.qa ul{margin-top:36px;gap:14px}.qa button{font-size:23px;padding-inline:28px 24px}.qa__a p{margin:0 90px 0 28px;font-size:18px}.qa li{grid-template-columns:120px minmax(0,1fr)}.qa__f img{left:-19px}}
+@media (prefers-reduced-motion:reduce){.qa__f img,.qa i,.qa .qa__a,.qa .on .qa__a{transition:none}}
 /* How LOOKS works: four glass cards, headline on top, picture running out at the bottom */
 .hw{position:relative;isolation:isolate;overflow:hidden;margin:20px calc(50% - 50vw) 0;padding:32px calc(50vw - 50%) 30px;color:#fff;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
 .hw::before,.hw::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -3097,10 +3101,15 @@ footer.ft{padding-bottom:86px !important}
       </section>
 
       <!-- FAQ -->
-      <section class="qa" id="faq" aria-label="Questions and answers">
-        <div class="qa__t"><div class="qa__s" id="qaL" aria-live="polite"><div class="qa__i on"><h3>What does it cost?</h3><p>We go through the price in your call, before you decide anything.</p></div><div class="qa__i"><h3>What happens in the call?</h3><p>15 minutes. We talk about your goal and tell you honestly whether LOOKS is a fit.</p></div><div class="qa__i"><h3>How long does it take?</h3><p>A haircut shows the same day. Skin and body fat take weeks to months.</p></div><div class="qa__i"><h3>Do I need surgery?</h3><p>No. Your plan works without it. LOOKS is coaching and doesn’t replace medical advice.</p></div><div class="qa__i"><h3>Do I have to send photos?</h3><p>No, you can book without them. A few photos help us prepare.</p></div><div class="qa__i"><h3>Who is it for?</h3><p>Men and women aged 18 and over who want to look their best.</p></div></div>
-          <div class="qa__n"><button type="button" id="qaPrev" aria-label="Previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="qaNext" class="nx" aria-label="Next question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span id="qaC">1 of 6</span></div></div>
-        <div class="qa__p" id="qaP" aria-hidden="true"></div>
+      <section class="qa" id="faq" aria-labelledby="qaT">
+        <h2 class="sci__title" id="qaT">Your questions</h2>
+        <ul id="qaL">
+          <li><div class="qa__f" aria-hidden="true"></div><div class="qa__x"><h3><button type="button" aria-expanded="false" aria-controls="qa0">What does it cost?<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></h3><div class="qa__a" id="qa0"><p>We go through the price in your call, before you decide anything.</p></div></div></li>
+          <li><div class="qa__f" aria-hidden="true"></div><div class="qa__x"><h3><button type="button" aria-expanded="false" aria-controls="qa1">What happens in the call?<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></h3><div class="qa__a" id="qa1"><p>It takes 15 minutes. We talk about your goal and tell you honestly whether LOOKS is a fit.</p></div></div></li>
+          <li><div class="qa__f" aria-hidden="true"></div><div class="qa__x"><h3><button type="button" aria-expanded="false" aria-controls="qa2">How long does it take?<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></h3><div class="qa__a" id="qa2"><p>A haircut shows the same day. Skin and body fat take weeks to months.</p></div></div></li>
+          <li><div class="qa__f" aria-hidden="true"></div><div class="qa__x"><h3><button type="button" aria-expanded="false" aria-controls="qa3">Do I need surgery?<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></h3><div class="qa__a" id="qa3"><p>No. Your plan works without it. LOOKS is coaching and doesn’t replace medical advice.</p></div></div></li>
+          <li><div class="qa__f" aria-hidden="true"></div><div class="qa__x"><h3><button type="button" aria-expanded="false" aria-controls="qa4">Who is it for?<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></h3><div class="qa__a" id="qa4"><p>Men and women aged 18 and over who want to look their best.</p></div></div></li>
+        </ul>
       </section>
 
       <!-- FOOTER -->
@@ -4514,14 +4523,11 @@ document.addEventListener('click', e => {
 })();
 /* FAQ */
 (() => {
-  const q = [...document.getElementById('qaL').children], box = document.getElementById('qaP'), sec = document.getElementById('faq'), n = q.length;
-  const im = [...document.querySelectorAll('#upPeople img')].slice(0, n).map(h => { const m = new Image(); m.src = h.src; m.alt = ''; box.append(m); return m; });
-  let k = 0, x0 = null, y0 = 0;
-  const show = i => { k = (i + n) % n; q.forEach((e, j) => e.classList.toggle('on', j === k)); im.forEach((e, j) => e.classList.toggle('on', j === (k + 1) % im.length)); document.getElementById('qaC').textContent = (k + 1) + ' of ' + n; };
-  document.getElementById('qaNext').onclick = () => show(k + 1); document.getElementById('qaPrev').onclick = () => show(k - 1);
-  sec.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  sec.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(v) * 1.5) show(k + (d < 0 ? 1 : -1)); }, { passive: true });
-  show(0);
+  const l = [...document.getElementById('qaL').children], h = document.querySelectorAll('.hero__img > img');
+  l.forEach((x, n) => {
+    if (h[n]) { const m = new Image(); m.src = h[n].src; m.alt = ''; x.firstElementChild.append(m); }
+    x.addEventListener('click', e => { if (e.target.closest('.qa__a')) return; const o = !x.classList.contains('on'); l.forEach(y => { const on = o && y === x; y.classList.toggle('on', on); y.querySelector('button').setAttribute('aria-expanded', on); }); });
+  });
 })();
 /* software preview: tabs, changing by themselves until someone taps one */
 (() => {
