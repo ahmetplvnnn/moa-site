@@ -2630,23 +2630,15 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-/* FAQ: blue card with light and a changing person, questions as a white list */
-.qa{position:relative;isolation:isolate;overflow:hidden;margin:44px 0 40px;padding:30px 20px 20px;border-radius:30px;color:#fff;background:linear-gradient(155deg,#414e88,#293461 60%,#222b54);scroll-margin-top:84px}
-.qa::before,.qa::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.qa::before{background:radial-gradient(circle at 0 0,rgba(226,234,255,.85),rgba(160,178,238,.5) min(130px,28vw),rgba(118,138,212,.26) min(300px,62vw),transparent min(720px,125vw))}
-.qa::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.26) 13deg,transparent 21deg 25deg,rgba(214,224,255,.34) 36deg,transparent 47deg 51deg,rgba(214,224,255,.2) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(900px,190vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(900px,190vw));filter:blur(9px)}
-.qa .sci__title{color:#fff}
-.qa__p{position:relative;height:236px;margin-top:8px;overflow:hidden;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
-.qa__p img{position:absolute;left:50%;top:0;width:330px;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .6s ease .15s}.qa__p img.on{opacity:1;transition:opacity .6s ease}
-.qa ul{position:relative;list-style:none;margin:-4px 0 0;padding:0;border-radius:20px;overflow:hidden;background:#fff;color:#1d2545}
-.qa li{transition:background .3s}.qa li+li{border-top:1px solid #dfe4ef}.qa li.on{background:#eef1f9}.qa h3{margin:0;font-weight:400}
-.qa button{display:block;width:100%;min-height:54px;padding:14px 18px;border:0;background:none;color:inherit;font:inherit;font-size:17.500px;line-height:1.3;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.qa .on button{font-weight:500}
-.qa button:focus-visible{outline:2px solid #293461;outline-offset:-4px;border-radius:14px}
-.qa__a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}.qa .on .qa__a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s cubic-bezier(.3,.7,.2,1)}
-.qa__a p{overflow:hidden;margin:0 18px;font-size:16.500px;line-height:1.42;color:#3b4254;text-wrap:pretty}.qa__a p::after{content:"";display:block;height:17px}.qa .on .qa__a{margin-top:-7px}
-@media (hover:hover){.qa li:not(.on):hover{background:#f6f8fc}}
-@media (min-width:900px){.qa{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr;column-gap:50px;margin:80px 0;padding:48px 48px 48px 40px;min-height:560px}.qa__p{height:auto;margin:20px -20px -48px;-webkit-mask:linear-gradient(#000 58%,transparent 92%);mask:linear-gradient(#000 58%,transparent 92%)}.qa__p img{width:470px}.qa ul{grid-column:2;grid-row:1/3;margin:0;align-self:center}.qa button{font-size:19px;min-height:60px;padding:16px 24px}.qa__a p{margin:0 24px;font-size:17px}}
-@media (prefers-reduced-motion:reduce){.qa__p img,.qa .qa__a,.qa .on .qa__a{transition:none}}
+/* FAQ: one big question at a time, a new person looking up with each */
+.qa{margin:0 calc(50% - 50vw);padding:48px max(22px,50vw - 50%) 0;background:linear-gradient(#e9edf7,#dfe6f4);color:#1d2545;overflow:hidden;scroll-margin-top:64px;touch-action:pan-y}
+.qa__s{display:grid}.qa__i{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s,transform 0s .2s,visibility 0s .2s}.qa__i.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s .15s,transform .5s .15s cubic-bezier(.2,.8,.3,1)}
+.qa h3{margin:0;font-size:clamp(40px,11.4vw,46px);font-weight:400;letter-spacing:-.045em;line-height:1;text-wrap:balance}.qa__i p{margin-top:16px;max-width:19em;font-size:18px;line-height:1.42;color:#3b4254;text-wrap:pretty}
+.qa__n{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-top:20px}.qa__n button{width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:#293461;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}.qa__n .nx{background:#293461 var(--wave) 50%/240%;color:#fff}.qa__n button:focus-visible{outline:2px solid #293461;outline-offset:3px}
+.qa__n svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qa__n span{margin-left:6px;font-size:16px;color:#5a6273;font-variant-numeric:tabular-nums}
+.qa__p{position:relative;height:326px;margin-top:-4px}.qa__p img{position:absolute;right:-34px;bottom:-26px;width:330px;max-width:none;opacity:0;transition:opacity .5s ease .1s}.qa__p img.on{opacity:1;transition:opacity .5s ease}
+@media (min-width:900px){.qa{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding-top:40px}.qa h3{font-size:76px}.qa__i p{font-size:21px;margin-top:24px}.qa__n{margin-top:34px}.qa__p{height:560px;margin:0}.qa__p img{width:560px;right:-10px;bottom:-40px}}
+@media (prefers-reduced-motion:reduce){.qa__i,.qa__i.on,.qa__p img{transition:none}}
 /* How LOOKS works: four glass cards, headline on top, picture running out at the bottom */
 .hw{position:relative;isolation:isolate;overflow:hidden;margin:20px calc(50% - 50vw) 0;padding:32px calc(50vw - 50%) 30px;color:#fff;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
 .hw::before,.hw::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -3105,17 +3097,10 @@ footer.ft{padding-bottom:86px !important}
       </section>
 
       <!-- FAQ -->
-      <section class="qa" id="faq" aria-labelledby="qaT">
-        <h2 class="sci__title" id="qaT">Your questions</h2>
+      <section class="qa" id="faq" aria-label="Questions and answers">
+        <div class="qa__t"><div class="qa__s" id="qaL" aria-live="polite"><div class="qa__i on"><h3>What does it cost?</h3><p>We go through the price in your call, before you decide anything.</p></div><div class="qa__i"><h3>What happens in the call?</h3><p>15 minutes. We talk about your goal and tell you honestly whether LOOKS is a fit.</p></div><div class="qa__i"><h3>How long does it take?</h3><p>A haircut shows the same day. Skin and body fat take weeks to months.</p></div><div class="qa__i"><h3>Do I need surgery?</h3><p>No. Your plan works without it. LOOKS is coaching and doesn’t replace medical advice.</p></div><div class="qa__i"><h3>Do I have to send photos?</h3><p>No, you can book without them. A few photos help us prepare.</p></div><div class="qa__i"><h3>Who is it for?</h3><p>Men and women aged 18 and over who want to look their best.</p></div></div>
+          <div class="qa__n"><button type="button" id="qaPrev" aria-label="Previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="qaNext" class="nx" aria-label="Next question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span id="qaC">1 of 6</span></div></div>
         <div class="qa__p" id="qaP" aria-hidden="true"></div>
-        <ul id="qaL">
-          <li class="on"><h3><button type="button" aria-expanded="true" aria-controls="qa0">What does it cost?</button></h3><div class="qa__a" id="qa0"><p>We go through the price in your call, before you decide anything.</p></div></li>
-          <li><h3><button type="button" aria-expanded="false" aria-controls="qa1">What happens in the call?</button></h3><div class="qa__a" id="qa1"><p>It takes 15 minutes. We talk about your goal, look at where you are today and tell you honestly whether LOOKS is a fit.</p></div></li>
-          <li><h3><button type="button" aria-expanded="false" aria-controls="qa2">How long does it take?</button></h3><div class="qa__a" id="qa2"><p>A haircut shows the same day. Skin and body fat take weeks to months. You get a realistic timeline for your goal.</p></div></li>
-          <li><h3><button type="button" aria-expanded="false" aria-controls="qa3">Do I need surgery?</button></h3><div class="qa__a" id="qa3"><p>No. Your plan works without it. LOOKS is coaching and doesn’t replace medical advice.</p></div></li>
-          <li><h3><button type="button" aria-expanded="false" aria-controls="qa4">Do I have to send photos?</button></h3><div class="qa__a" id="qa4"><p>No, you can book without them. A few photos help us prepare.</p></div></li>
-          <li><h3><button type="button" aria-expanded="false" aria-controls="qa5">Who is it for?</button></h3><div class="qa__a" id="qa5"><p>Men and women aged 18 and over who want to look their best and are ready to work on it.</p></div></li>
-        </ul>
       </section>
 
       <!-- FOOTER -->
@@ -4529,13 +4514,14 @@ document.addEventListener('click', e => {
 })();
 /* FAQ */
 (() => {
-  const l = [...document.getElementById('qaL').children];
-  const box = document.getElementById('qaP'), im = [4, 0, 1, 2, 3, 5, 6].map(n => document.querySelectorAll('.hero__img > img')[n]).filter(Boolean).map(h => { const m = new Image(); m.src = h.src; m.alt = ''; box.append(m); return m; });
-  im[0].className = 'on';
-  let k = 0, seen = false;
-  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(box);
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { if (!seen) return; im[k].className = ''; k = (k + 1) % im.length; im[k].className = 'on'; }, 2000);
-  l.forEach(x => x.querySelector('button').addEventListener('click', () => l.forEach(y => { const on = y === x && !x.classList.contains('on'); y.classList.toggle('on', on); y.querySelector('button').setAttribute('aria-expanded', on); })));
+  const q = [...document.getElementById('qaL').children], box = document.getElementById('qaP'), sec = document.getElementById('faq'), n = q.length;
+  const im = [...document.querySelectorAll('#upPeople img')].slice(0, n).map(h => { const m = new Image(); m.src = h.src; m.alt = ''; box.append(m); return m; });
+  let k = 0, x0 = null, y0 = 0;
+  const show = i => { k = (i + n) % n; q.forEach((e, j) => e.classList.toggle('on', j === k)); im.forEach((e, j) => e.classList.toggle('on', j === (k + 1) % im.length)); document.getElementById('qaC').textContent = (k + 1) + ' of ' + n; };
+  document.getElementById('qaNext').onclick = () => show(k + 1); document.getElementById('qaPrev').onclick = () => show(k - 1);
+  sec.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  sec.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(v) * 1.5) show(k + (d < 0 ? 1 : -1)); }, { passive: true });
+  show(0);
 })();
 /* software preview: tabs, changing by themselves until someone taps one */
 (() => {
