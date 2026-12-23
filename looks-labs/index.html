@@ -2675,7 +2675,7 @@ footer.ft{padding-bottom:86px !important}
 @media (hover:hover){.wf button:hover{opacity:1}}
 .wf__x{display:grid;margin-top:16px;max-width:19em;font-size:18px;line-height:1.42;color:#e3e8f8;text-wrap:balance}.wf__x p{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.wf__x .on{opacity:1;visibility:visible;transition:opacity .45s .15s}
 .wf__p{position:relative;height:310px;margin-top:4px}.wf__p img{position:absolute;left:50%;top:0;width:390px;max-width:none;margin-left:-195px;opacity:0;transition:opacity .6s ease .12s}.wf__p img.on{opacity:1;transition:opacity .6s ease}
-@media (min-width:900px){.wf{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding-top:50px;min-height:680px}.wf h2{font-size:20px}.wf ul{margin-top:14px}.wf button{font-size:78px;padding:2px 0}.wf__x{font-size:22px;margin-top:26px}.wf__p{align-self:end;height:600px;margin:0}.wf__p img{width:680px;margin-left:-340px}}
+@media (min-width:900px){.wf{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding-top:50px;min-height:680px}.wf h2{font-size:20px}.wf ul{margin-top:14px}.wf button{font-size:66px;padding:2px 0}.wf__x{font-size:22px;margin-top:26px}.wf__p{align-self:end;height:600px;margin:0}.wf__p img{width:680px;margin-left:-340px;top:62px}}
 @media (prefers-reduced-motion:reduce){.wf button,.wf__x p,.wf__p img{transition:none}}
 /* How LOOKS works: four glass cards, headline on top, picture running out at the bottom */
 .hw{position:relative;isolation:isolate;overflow:hidden;margin:20px calc(50% - 50vw) 0;padding:32px calc(50vw - 50%) 30px;color:#fff;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
@@ -2974,6 +2974,19 @@ footer.ft{padding-bottom:86px !important}
       </section>
       </div>
 
+      <!-- WE CHANGE LIVES: the words light up while you scroll -->
+      <section class="wl" id="what" aria-labelledby="wlT">
+        <div class="wl__t" id="wlB"><h2 id="wlT">We change lives.</h2> <span class="wl__f" data-p="0" aria-hidden="true"></span> <p>We look at how you train, eat, sleep and live. We go deep into your habits <span class="wl__f" data-p="1" aria-hidden="true"></span> and the world around you. Then we change what holds you back. <span class="wl__f" data-p="5" aria-hidden="true"></span> And you see it in the mirror first.</p></div>
+      </section>
+
+      <!-- WHO IT IS FOR -->
+      <section class="wf" id="who" aria-labelledby="wfT">
+        <div class="wf__t"><h2 id="wfT">Who it’s for</h2>
+          <ul id="wfN"><li><button type="button" aria-pressed="true" data-p="6">CEOs</button></li><li><button type="button" aria-pressed="false" data-p="0">Founders</button></li><li><button type="button" aria-pressed="false" data-p="5">Wealth managers</button></li><li><button type="button" aria-pressed="false" data-p="1">Real estate agents</button></li><li><button type="button" aria-pressed="false" data-p="4">Keynote speakers</button></li><li><button type="button" aria-pressed="false" data-p="2">Trial lawyers</button></li></ul>
+          <div class="wf__x" id="wfX"><p class=on>Your board sees you before it hears you.</p><p>Investors look at you before they look at your deck.</p><p>People trust you with their money. It starts with your face.</p><p>You’re on the sign, the listing and the first call.</p><p>The room decides in the first few seconds.</p><p>The jury watches you long before it agrees with you.</p></div></div>
+        <div class="wf__p" id="wfP" aria-hidden="true"></div>
+      </section>
+
       <!-- SCIENCE: a pile of topic cards. Each opens a sheet that explains the studies behind it. -->
       <section class="sci" id="science" aria-labelledby="sciTitle">
         <h2 class="sci__title" id="sciTitle">The Science Behind Looks</h2>
@@ -3134,19 +3147,6 @@ footer.ft{padding-bottom:86px !important}
         <div class="hw__dots" id="hwDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </section>
 
-      <!-- WE CHANGE LIVES: the words light up while you scroll -->
-      <section class="wl" id="what" aria-labelledby="wlT">
-        <div class="wl__t" id="wlB"><h2 id="wlT">We change lives.</h2> <span class="wl__f" data-p="0" aria-hidden="true"></span> <p>We look at how you train, eat, sleep and live. We go deep into your habits <span class="wl__f" data-p="1" aria-hidden="true"></span> and the world around you. Then we change what holds you back. <span class="wl__f" data-p="5" aria-hidden="true"></span> And you see it in the mirror first.</p></div>
-      </section>
-
-      <!-- WHO IT IS FOR -->
-      <section class="wf" id="who" aria-labelledby="wfT">
-        <div class="wf__t"><h2 id="wfT">Who it’s for</h2>
-          <ul id="wfN"><li><button type="button" aria-pressed="true" data-p="0">Founders</button></li><li><button type="button" aria-pressed="false" data-p="5">Wealth managers</button></li><li><button type="button" aria-pressed="false" data-p="4">Speakers</button></li><li><button type="button" aria-pressed="false" data-p="3">Starting over</button></li></ul>
-          <div class="wf__x" id="wfX"><p class=on>Investors look at you before they look at your deck.</p><p>People trust you with their money. It starts with your face.</p><p>The room decides in the first few seconds.</p><p>New city, new job, new you.</p></div></div>
-        <div class="wf__p" id="wfP" aria-hidden="true"></div>
-      </section>
-
       <!-- TIMELINE: what to expect in the first 12 weeks -->
       <section class="tl" id="timeline" aria-labelledby="tlT">
         <h2 class="sci__title" id="tlT">Your first 12 weeks</h2>
@@ -3180,7 +3180,7 @@ footer.ft{padding-bottom:86px !important}
       <footer class="ft ft3">
         <div class="fo">
           <div class="fo__lead"><p>Your face, clearly explained.</p><a href="#signs" data-quiz class="fo__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#what">What we do</a><a href="#who">Who it’s for</a><a href="#timeline">What to expect</a><a href="#faq">FAQ</a></nav>
+          <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#what">What we do</a><a href="#who">Who it’s for</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#timeline">What to expect</a><a href="#faq">FAQ</a></nav>
           <nav class="fo__col" aria-label="Legal"><button type="button" data-imprint>Contact</button><button type="button" data-imprint>Impressum</button><span>Terms</span><span>Privacy</span></nav>
         </div>
         <p class="fo__small">© 2026 LOOKS. Not medical advice. Before and after pictures are simulated projections, not client results.</p>
@@ -4608,7 +4608,7 @@ document.addEventListener('click', e => {
   const show = n => { k = n; b.forEach((e, i) => e.setAttribute('aria-pressed', i === n)); x.forEach((e, i) => e.classList.toggle('on', i === n)); im.forEach((e, i) => e.classList.toggle('on', i === n)); };
   b.forEach((e, i) => { e.addEventListener('click', () => { own = true; show(i); }); });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }, { threshold: .4 }).observe(document.getElementById('who'));
-  setInterval(() => { if (seen && !own) show((k + 1) % b.length); }, 2800);
+  setInterval(() => { if (seen && !own) show((k + 1) % b.length); }, 2500);
   show(0);
 })();
 /* timeline: the boxes fill once when they come into view */
