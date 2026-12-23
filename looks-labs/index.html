@@ -2630,16 +2630,23 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-/* FAQ: type only. The open question is dark, the others step back */
-.qa{padding:64px 0 48px;scroll-margin-top:70px}.qa h2{font-size:16px;font-weight:400;color:#5a6273}
-.qa ul{list-style:none;margin:14px 0 0;padding:0}.qa h3{font-weight:400;margin:0}
-.qa button{display:block;width:100%;padding:11px 0;border:0;background:none;font:inherit;font-size:clamp(28px,7.7vw,31px);letter-spacing:-.035em;line-height:1.12;text-align:left;color:#8089a0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .35s}
-.qa .on button{color:#1d2545}.qa button:focus-visible{outline:2px solid #293461;outline-offset:2px;border-radius:6px}
-.qa__a{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1),opacity .3s,visibility 0s .4s}.qa__a p{overflow:hidden;max-width:32em;font-size:18px;line-height:1.45;color:#3b4254;text-wrap:pretty}
-.qa .on .qa__a{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1),opacity .35s .1s}.qa .on .qa__a p{padding:2px 12px 20px 0}
-@media (hover:hover){.qa button:hover{color:#1d2545}}
-@media (min-width:900px){.qa{padding:110px 0 90px}.qa h2{font-size:18px}.qa ul{margin-top:22px}.qa li{display:grid;grid-template-columns:1.25fr 1fr;column-gap:50px}.qa button{font-size:46px;padding:10px 0}.qa__a p{font-size:19px}.qa .on .qa__a p{padding:20px 0 24px}}
-@media (prefers-reduced-motion:reduce){.qa button,.qa .qa__a,.qa .on .qa__a{transition:none}}
+/* FAQ: blue card with light and a changing person, questions as a white list */
+.qa{position:relative;isolation:isolate;overflow:hidden;margin:44px 0 40px;padding:30px 20px 20px;border-radius:30px;color:#fff;background:linear-gradient(155deg,#414e88,#293461 60%,#222b54);scroll-margin-top:84px}
+.qa::before,.qa::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.qa::before{background:radial-gradient(circle at 0 0,rgba(226,234,255,.85),rgba(160,178,238,.5) min(130px,28vw),rgba(118,138,212,.26) min(300px,62vw),transparent min(720px,125vw))}
+.qa::after{inset:-60px;background:conic-gradient(from 96deg at 20px 20px,transparent 0 5deg,rgba(214,224,255,.26) 13deg,transparent 21deg 25deg,rgba(214,224,255,.34) 36deg,transparent 47deg 51deg,rgba(214,224,255,.2) 59deg,transparent 68deg);-webkit-mask:radial-gradient(circle at 0 0,#000 10%,transparent min(900px,190vw));mask:radial-gradient(circle at 0 0,#000 10%,transparent min(900px,190vw));filter:blur(9px)}
+.qa .sci__title{color:#fff}
+.qa__p{position:relative;height:236px;margin-top:8px;overflow:hidden;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.qa__p img{position:absolute;left:50%;top:0;width:330px;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .6s ease .15s}.qa__p img.on{opacity:1;transition:opacity .6s ease}
+.qa ul{position:relative;list-style:none;margin:-4px 0 0;padding:0;border-radius:20px;overflow:hidden;background:#fff;color:#1d2545}
+.qa li{transition:background .3s}.qa li+li{border-top:1px solid #dfe4ef}.qa li.on{background:#eef1f9}.qa h3{margin:0;font-weight:400}
+.qa button{display:block;width:100%;min-height:54px;padding:14px 18px;border:0;background:none;color:inherit;font:inherit;font-size:17.500px;line-height:1.3;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.qa .on button{font-weight:500}
+.qa button:focus-visible{outline:2px solid #293461;outline-offset:-4px;border-radius:14px}
+.qa__a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}.qa .on .qa__a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s cubic-bezier(.3,.7,.2,1)}
+.qa__a p{overflow:hidden;margin:0 18px;font-size:16.500px;line-height:1.42;color:#3b4254;text-wrap:pretty}.qa__a p::after{content:"";display:block;height:17px}.qa .on .qa__a{margin-top:-7px}
+@media (hover:hover){.qa li:not(.on):hover{background:#f6f8fc}}
+@media (min-width:900px){.qa{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr;column-gap:50px;margin:80px 0;padding:48px 48px 48px 40px;min-height:560px}.qa__p{height:auto;margin:20px -20px -48px;-webkit-mask:linear-gradient(#000 58%,transparent 92%);mask:linear-gradient(#000 58%,transparent 92%)}.qa__p img{width:470px}.qa ul{grid-column:2;grid-row:1/3;margin:0;align-self:center}.qa button{font-size:19px;min-height:60px;padding:16px 24px}.qa__a p{margin:0 24px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.qa__p img,.qa .qa__a,.qa .on .qa__a{transition:none}}
 /* How LOOKS works: four glass cards, headline on top, picture running out at the bottom */
 .hw{position:relative;isolation:isolate;overflow:hidden;margin:20px calc(50% - 50vw) 0;padding:32px calc(50vw - 50%) 30px;color:#fff;background:linear-gradient(155deg,#36406a,#262f5a 60%,#1f274d)}
 .hw::before,.hw::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -3099,7 +3106,8 @@ footer.ft{padding-bottom:86px !important}
 
       <!-- FAQ -->
       <section class="qa" id="faq" aria-labelledby="qaT">
-        <h2 id="qaT">Good to know</h2>
+        <h2 class="sci__title" id="qaT">Your questions</h2>
+        <div class="qa__p" id="qaP" aria-hidden="true"></div>
         <ul id="qaL">
           <li class="on"><h3><button type="button" aria-expanded="true" aria-controls="qa0">What does it cost?</button></h3><div class="qa__a" id="qa0"><p>We go through the price in your call, before you decide anything.</p></div></li>
           <li><h3><button type="button" aria-expanded="false" aria-controls="qa1">What happens in the call?</button></h3><div class="qa__a" id="qa1"><p>It takes 15 minutes. We talk about your goal, look at where you are today and tell you honestly whether LOOKS is a fit.</p></div></li>
@@ -4522,6 +4530,11 @@ document.addEventListener('click', e => {
 /* FAQ */
 (() => {
   const l = [...document.getElementById('qaL').children];
+  const box = document.getElementById('qaP'), im = [4, 0, 1, 2, 3, 5, 6].map(n => document.querySelectorAll('.hero__img > img')[n]).filter(Boolean).map(h => { const m = new Image(); m.src = h.src; m.alt = ''; box.append(m); return m; });
+  im[0].className = 'on';
+  let k = 0, seen = false;
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(box);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { if (!seen) return; im[k].className = ''; k = (k + 1) % im.length; im[k].className = 'on'; }, 2000);
   l.forEach(x => x.querySelector('button').addEventListener('click', () => l.forEach(y => { const on = y === x && !x.classList.contains('on'); y.classList.toggle('on', on); y.querySelector('button').setAttribute('aria-expanded', on); })));
 })();
 /* software preview: tabs, changing by themselves until someone taps one */
