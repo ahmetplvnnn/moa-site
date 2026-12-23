@@ -2633,20 +2633,17 @@ footer.ft{padding-bottom:86px !important}
 .cam__no{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:0 34px;text-align:center;font-size:19px;line-height:1.4}.cam__no button{padding:0 26px;border-radius:16px;font-weight:500}
 .cam button:focus-visible{outline:3px solid #9fb2ee;outline-offset:3px}
 /* How it works */
-/* Timeline: 12 weeks as boxes, one row per area */
-.tl{padding:68px 0 0;scroll-margin-top:64px}
-.tl__in{max-width:18em;margin:12px auto 0;font-size:18px;line-height:1.42;text-align:center;color:#4b5160;text-wrap:balance}.tl__cta{max-width:420px;margin:22px auto 0}
-.tl__g{max-width:680px;margin:24px auto 0;padding:20px 18px 24px;border-radius:26px;background:#f5f6f9}
-.tl__h,.tl__b{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
-.tl__h{font-size:14px;color:#5a6273}.tl__h span{text-align:center;white-space:nowrap}.tl__h span:first-child{text-align:left}
-.tl ul{list-style:none;margin:0;padding:0}.tl li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1px 12px;margin-top:22px}.tl__h+ul>li:first-child{margin-top:16px}
-.tl h3{margin:0;font-size:18px;font-weight:400;letter-spacing:-.02em;color:#111}.tl li p{font-size:14px;color:#5a6273}
-.tl__b{flex:0 0 100%;margin-top:8px}.tl__b i{height:28px;border-radius:8px;background:#e1e5ee;position:relative;overflow:hidden}
-.tl__b .f::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c);opacity:0;transform:scale(.4);transition:opacity .35s var(--d),transform .45s var(--d) cubic-bezier(.2,.9,.3,1.2)}.tl__g.on .f::after{opacity:1;transform:none}
-.tl__n{max-width:680px;margin:14px auto 0;font-size:14px;line-height:1.45;color:#5a6273;text-align:center;text-wrap:balance}
-@media (max-width:370px){.tl li p{flex-basis:100%}.sci__tp{gap:5px}.sci__tp .hero-tp__stars i{width:14px;height:14px}.sci__tp .hero-tp__name,.sci__ppl{font-size:13px}.sci__ppl{padding-left:6px}}
-@media (min-width:821px){.tl{padding-top:110px}.tl__g{max-width:none;margin-top:44px;padding:34px 40px 40px;border-radius:32px}.tl__h{margin-left:300px;gap:8px;font-size:16px}.tl li{display:grid;grid-template-columns:300px 1fr;gap:0;margin-top:26px}.tl li p{grid-row:2;font-size:15px}.tl h3{font-size:22px}.tl__b{grid-column:2;grid-row:1/3;margin:0;gap:8px;align-self:center}.tl__b i{height:46px;border-radius:12px}.tl__n{font-size:15px}}
-@media (prefers-reduced-motion:reduce){.tl__b .f::after{transition:none}}
+/* Offer: a huge 12 with a person in front of it */
+.of{position:relative;overflow:hidden;margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%) 52px;background:linear-gradient(#e9edf7,#dfe6f4);scroll-margin-top:52px}
+.of__v{--u:min(1vw,4.300px);position:relative;height:calc(var(--u)*118);overflow:hidden;margin:0 calc(50% - 50vw)}
+.of__v b{position:absolute;left:50%;top:calc(var(--u)*9);transform:translateX(-50%);font-size:calc(var(--u)*88);font-weight:400;line-height:.8;letter-spacing:-.07em;white-space:nowrap;background:linear-gradient(#8f9fda,#36406a 88%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .07em .06em 0}
+.of__v img{position:absolute;left:50%;bottom:calc(var(--u)*-6);width:calc(var(--u)*76);max-width:none;margin-left:calc(var(--u)*-34);-webkit-mask:linear-gradient(#000 70%,transparent 92%);mask:linear-gradient(#000 70%,transparent 92%);opacity:0;transition:opacity .6s ease .12s}.of__v img.on{opacity:1;transition:opacity .6s ease}
+.of__t{position:relative;padding-top:8px}.of__k{font-size:17px;color:#4b5570}
+.of h2{margin-top:6px;font-size:clamp(37px,11.600vw,48px);font-weight:400;letter-spacing:-.05em;line-height:1.02;color:#1d2545;text-wrap:balance}
+.of ul{list-style:none;margin:26px 0 0;padding:0}.of li{padding:16px 0;border-top:1px solid #c3cde3}.of h3{margin:0;font-size:23px;font-weight:400;letter-spacing:-.035em;line-height:1.15;color:#1d2545}.of li p{margin-top:4px;font-size:16.500px;line-height:1.42;color:#434c66;text-wrap:pretty}
+.of .sh__cta{margin-top:14px;max-width:460px}
+@media (min-width:900px){.of{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center;padding-bottom:0}.of__v{--u:6.200px;align-self:end;height:740px;margin:0 0 0 -50px}.of__v b{top:80px}.of__t{padding:70px 0}.of h2{font-size:60px}.of h3{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.of__v img{transition:none}}
 /* FAQ: quiet rows on white */
 .qa{padding:68px 0 52px;scroll-margin-top:64px}
 .qa ul{list-style:none;max-width:680px;margin:28px auto 0;padding:0;display:grid;gap:8px}
@@ -3138,7 +3135,7 @@ footer.ft{padding-bottom:86px !important}
           <li class="hw__c"><span class="hw__s">Step 2</span><h3>See what it takes</h3><p>Your goal, broken down into clear changes.</p><div class="hw__v hw__pins" id="hwPins"><b style="left:14px;top:26px">Hair color</b><b style="right:12px;top:64px">Sunlight</b><b style="left:12px;top:116px">Jawline</b><b style="right:14px;bottom:20px">Body fat</b></div></li>
           <li class="hw__c hw__c--app"><span class="hw__s">Step 3</span><em class="hw__ex">Example</em><h3>Track it in the software</h3><p>Weight, nutrition and training, always measured against your goal.</p><div class="hw__v hw__app" id="hwApp">
               <div class="ha__tabs" role="tablist" aria-label="Example views of the LOOKS software"><button type="button" role="tab" aria-selected="true" aria-controls="ha0" id="hat0">Overview</button><button type="button" role="tab" aria-selected="false" aria-controls="ha1" id="hat1" tabindex="-1">Weight</button><button type="button" role="tab" aria-selected="false" aria-controls="ha2" id="hat2" tabindex="-1">Nutrition</button></div>
-              <div class="ha on" role="tabpanel" id="ha0" aria-labelledby="hat0"><div class="ha__top"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><circle class="v" cx="30" cy="30" r="25" pathLength="12" stroke-dasharray="5 12" transform="rotate(-90 30 30)"/></svg><div><b>Week 5 of 12</b><span>On the way to your goal</span></div></div>
+              <div class="ha on" role="tabpanel" id="ha0" aria-labelledby="hat0"><div class="ha__top"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><circle class="v" cx="30" cy="30" r="25" pathLength="52" stroke-dasharray="5 52" transform="rotate(-90 30 30)"/></svg><div><b>Week 5 of 52</b><span>On the way to your goal</span></div></div>
                 <ul><li>Weight<span>179 lb, goal 172</span></li><li>Nutrition<span>5 of 7 days</span></li><li>Training<span>3 of 4</span></li></ul></div>
               <div class="ha" role="tabpanel" id="ha1" aria-labelledby="hat1"><div class="ha__num"><b>179 lb</b><span>Goal 172 lb</span></div>
                 <svg class="ha__w" viewBox="0 0 300 104" role="img" aria-label="Weight falls from 185 to 179 pounds in 5 weeks, the goal is 172"><path class="g" d="M6 77H294"/><path class="p" d="M133.5 42L294 77"/><path class="l" d="M6.0 12.0 L31.5 17.0 L57.0 24.5 L82.5 29.5 L108.0 37.0 L133.5 42.0"/><circle cx="133.5" cy="42" r="5"/><circle class="e" cx="294" cy="77" r="5"/><text x="2" y="101">Start</text><text x="133.5" y="101" text-anchor="middle">Today</text><text x="298" y="101" text-anchor="end">Week 12</text></svg></div>
@@ -3149,21 +3146,15 @@ footer.ft{padding-bottom:86px !important}
         <div class="hw__dots" id="hwDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </section>
 
-      <!-- TIMELINE: what to expect in the first 12 weeks -->
-      <section class="tl" id="timeline" aria-labelledby="tlT">
-        <h2 class="sci__title" id="tlT">Our offer</h2>
-        <p class="tl__in">12 weeks of 1-on-1 coaching. This is what we work on with you.</p>
-        <div class="tl__g" id="tlG">
-          <div class="tl__h" aria-hidden="true"><span style="grid-column:1/4">Week 1</span><span style="grid-column:4">4</span><span style="grid-column:8">8</span><span style="grid-column:12">12</span></div>
-          <ul>
-          <li><h3>Hair and style</h3><p>The first change you see</p><div class="tl__b" role="img" aria-label="Weeks 1 to 3"><i class=f style=--c:#93a1d3;--d:45ms></i><i class=f style=--c:#8593ca;--d:90ms></i><i class=f style=--c:#7685bf;--d:135ms></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
-          <li><h3>Training and food</h3><p>Shows in weeks 4 to 8</p><div class="tl__b" role="img" aria-label="Weeks 2 to 12"><i></i><i class=f style=--c:#8593ca;--d:180ms></i><i class=f style=--c:#7685bf;--d:225ms></i><i class=f style=--c:#6878b3;--d:270ms></i><i class=f style=--c:#5b6ba8;--d:315ms></i><i class=f style=--c:#50609d;--d:360ms></i><i class=f style=--c:#475692;--d:405ms></i><i class=f style=--c:#3f4d87;--d:450ms></i><i class=f style=--c:#38457c;--d:495ms></i><i class=f style=--c:#323e72;--d:540ms></i><i class=f style=--c:#2d3869;--d:585ms></i><i class=f style=--c:#293461;--d:630ms></i></div></li>
-          <li><h3>Skin</h3><p>Shows in weeks 4 to 8</p><div class="tl__b" role="img" aria-label="Weeks 2 to 12"><i></i><i class=f style=--c:#8593ca;--d:270ms></i><i class=f style=--c:#7685bf;--d:315ms></i><i class=f style=--c:#6878b3;--d:360ms></i><i class=f style=--c:#5b6ba8;--d:405ms></i><i class=f style=--c:#50609d;--d:450ms></i><i class=f style=--c:#475692;--d:495ms></i><i class=f style=--c:#3f4d87;--d:540ms></i><i class=f style=--c:#38457c;--d:585ms></i><i class=f style=--c:#323e72;--d:630ms></i><i class=f style=--c:#2d3869;--d:675ms></i><i class=f style=--c:#293461;--d:720ms></i></div></li>
-          <li><h3>Weekly call</h3><p>Every week</p><div class="tl__b" role="img" aria-label="Weeks 1 to 12"><i class=f style=--c:#93a1d3;--d:315ms></i><i class=f style=--c:#8593ca;--d:360ms></i><i class=f style=--c:#7685bf;--d:405ms></i><i class=f style=--c:#6878b3;--d:450ms></i><i class=f style=--c:#5b6ba8;--d:495ms></i><i class=f style=--c:#50609d;--d:540ms></i><i class=f style=--c:#475692;--d:585ms></i><i class=f style=--c:#3f4d87;--d:630ms></i><i class=f style=--c:#38457c;--d:675ms></i><i class=f style=--c:#323e72;--d:720ms></i><i class=f style=--c:#2d3869;--d:765ms></i><i class=f style=--c:#293461;--d:810ms></i></div></li>
-          </ul>
+      <!-- OFFER: 12 months -->
+      <section class="of" id="offer" aria-labelledby="ofT">
+        <div class="of__v" aria-hidden="true"><b>12</b><div id="ofP"></div></div>
+        <div class="of__t">
+          <p class="of__k">Our offer</p>
+          <h2 id="ofT">12 months.<br />Changing your life, from now.</h2>
+          <ul><li><h3>52 weekly calls</h3><p>We look at your progress and plan what comes next.</p></li><li><h3>Your training and living plan</h3><p>Built for you, and rebuilt whenever your life changes.</p></li><li><h3>Your software</h3><p>Weight, food, training and goals in one place.</p></li><li><h3>Your coach, 1-on-1</h3><p>One person who knows your days, your habits and your goal.</p></li></ul>
+          <a href="#signs" data-quiz class="sh__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <p class="tl__n">A typical path. Yours depends on your goal and your starting point.</p>
-        <a href="#signs" data-quiz class="sh__cta tl__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </section>
 
       <!-- FAQ -->
@@ -3184,7 +3175,7 @@ footer.ft{padding-bottom:86px !important}
       <footer class="ft ft3">
         <div class="fo">
           <div class="fo__lead"><p>Your face, clearly explained.</p><a href="#signs" data-quiz class="fo__cta">Get My Analysis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#what">What we do</a><a href="#who">Who it’s for</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#timeline">Our offer</a><a href="#faq">FAQ</a></nav>
+          <nav class="fo__col" aria-label="Explore"><a href="#projection">Before and Afters</a><a href="#what">What we do</a><a href="#who">Who it’s for</a><a href="#science">Science</a><a href="#how">How it works</a><a href="#offer">Our offer</a><a href="#faq">FAQ</a></nav>
           <nav class="fo__col" aria-label="Legal"><button type="button" data-imprint>Contact</button><button type="button" data-imprint>Impressum</button><span>Terms</span><span>Privacy</span></nav>
         </div>
         <p class="fo__small">© 2026 LOOKS. Not medical advice. Before and after pictures are simulated projections, not client results.</p>
@@ -4615,8 +4606,13 @@ document.addEventListener('click', e => {
   setInterval(() => { if (seen && !own) show((k + 1) % b.length); }, 2500);
   show(0);
 })();
-/* timeline: the boxes fill once when they come into view */
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { e[0].target.classList.add('on'); o.disconnect(); } }, { threshold: .35 }).observe(document.getElementById('tlG'));
+/* offer: the person in front of the 12 changes */
+(() => {
+  const box = document.getElementById('ofP'), im = [...document.querySelectorAll('#upPeople img')].map(h => { const m = new Image(); m.src = h.src; m.alt = ''; box.append(m); return m; });
+  let k = 2 % im.length, seen = false; im[k].className = 'on';
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(box.parentNode);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { if (!seen) return; im[k].className = ''; k = (k + 1) % im.length; im[k].className = 'on'; }, 2000);
+})();
 /* FAQ */
 (() => {
   const l = [...document.getElementById('qaL').children];
